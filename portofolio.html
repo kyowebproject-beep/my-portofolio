@@ -1,0 +1,770 @@
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --primary: #e85d04;
+  --primary-dark: #c44d00;
+  --secondary: #ffba08;
+  --dark: #1a1a2e;
+  --text: #333;
+  --text-light: #666;
+  --bg-light: #fff8f0;
+  --white: #ffffff;
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  color: var(--text);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed; top: 0; width: 100%; z-index: 1000;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+  transition: all 0.3s;
+}
+.navbar.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.15); }
+
+.nav-container {
+  max-width: 1100px; margin: 0 auto; padding: 0 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 65px;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 1.2rem; font-weight: 700; color: var(--primary);
+}
+.logo i { font-size: 1.5rem; }
+
+.nav-links {
+  display: flex; align-items: center; gap: 8px; list-style: none;
+}
+.nav-links a {
+  padding: 8px 14px; border-radius: 8px; font-size: 0.9rem;
+  font-weight: 500; color: var(--text); transition: all 0.2s;
+}
+.nav-links a:hover { color: var(--primary); background: var(--bg-light); }
+
+.btn-order {
+  background: var(--primary) !important; color: var(--white) !important;
+  border-radius: 25px !important; padding: 8px 20px !important;
+}
+.btn-order:hover { background: var(--primary-dark) !important; }
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 5px;
+}
+.hamburger span {
+  display: block; width: 25px; height: 3px;
+  background: var(--text); border-radius: 3px; transition: all 0.3s;
+}
+.hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 8px); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -8px); }
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh; padding: 100px 20px 60px;
+  background: linear-gradient(135deg, #fff8f0 0%, #ffe8d6 100%);
+  display: flex; align-items: center; justify-content: center;
+  max-width: 1100px; margin: 0 auto; gap: 40px;
+}
+
+.hero-content { flex: 1; max-width: 560px; }
+
+.badge {
+  display: inline-block; background: var(--secondary);
+  color: var(--dark); padding: 6px 16px; border-radius: 20px;
+  font-size: 0.85rem; font-weight: 600; margin-bottom: 20px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800; line-height: 1.2; margin-bottom: 20px; color: var(--dark);
+}
+.hero-content h1 span { color: var(--primary); }
+
+.hero-content p {
+  font-size: 1rem; color: var(--text-light); line-height: 1.7; margin-bottom: 30px;
+}
+
+.hero-btns { display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 40px; }
+
+.btn-primary {
+  background: var(--primary); color: var(--white);
+  padding: 14px 32px; border-radius: 30px; font-weight: 600;
+  font-size: 0.95rem; transition: all 0.3s; box-shadow: 0 4px 15px rgba(232,93,4,0.4);
+}
+.btn-primary:hover { background: var(--primary-dark); transform: translateY(-2px); }
+
+.btn-secondary {
+  border: 2px solid var(--primary); color: var(--primary);
+  padding: 12px 30px; border-radius: 30px; font-weight: 600;
+  font-size: 0.95rem; transition: all 0.3s;
+}
+.btn-secondary:hover { background: var(--primary); color: var(--white); }
+
+.hero-stats { display: flex; gap: 30px; flex-wrap: wrap; }
+.stat { display: flex; flex-direction: column; }
+.stat strong { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
+.stat span { font-size: 0.8rem; color: var(--text-light); }
+
+.hero-image { flex: 1; display: flex; justify-content: center; }
+.img-wrapper {
+  width: 420px; height: 420px; border-radius: 50%;
+  overflow: hidden; box-shadow: 0 20px 60px rgba(232,93,4,0.3);
+  border: 6px solid var(--white);
+}
+.img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ===== SECTION TITLE ===== */
+.section-title { text-align: center; margin-bottom: 50px; }
+.section-title h2 {
+  font-size: clamp(1.6rem, 4vw, 2.2rem); font-weight: 800;
+  color: var(--dark); margin-bottom: 10px;
+}
+.section-title p { color: var(--text-light); font-size: 1rem; }
+.section-title.light h2 { color: var(--white); }
+.section-title.light p { color: rgba(255,255,255,0.8); }
+
+/* ===== MENU ===== */
+.menu { padding: 80px 0; background: var(--white); }
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 25px;
+}
+
+.menu-card {
+  border-radius: var(--radius); overflow: hidden;
+  box-shadow: var(--shadow); transition: transform 0.3s, box-shadow 0.3s;
+  background: var(--white);
+}
+.menu-card:hover { transform: translateY(-6px); box-shadow: 0 12px 35px rgba(0,0,0,0.15); }
+
+.menu-img { position: relative; height: 200px; overflow: hidden; }
+.menu-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.menu-card:hover .menu-img img { transform: scale(1.05); }
+
+.tag {
+  position: absolute; top: 12px; left: 12px;
+  background: var(--primary); color: var(--white);
+  padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 600;
+}
+.tag.hot { background: #c0392b; }
+.tag.promo { background: #27ae60; }
+
+.menu-info { padding: 18px; }
+.menu-info h3 { font-size: 1rem; font-weight: 700; margin-bottom: 6px; color: var(--dark); }
+.menu-info p { font-size: 0.85rem; color: var(--text-light); line-height: 1.5; margin-bottom: 15px; }
+
+.menu-footer { display: flex; align-items: center; justify-content: space-between; }
+.price { font-size: 1.1rem; font-weight: 800; color: var(--primary); }
+
+.btn-pesan {
+  background: var(--primary); color: var(--white);
+  padding: 8px 18px; border-radius: 20px; font-size: 0.82rem;
+  font-weight: 600; transition: background 0.2s;
+}
+.btn-pesan:hover { background: var(--primary-dark); }
+
+/* ===== KEUNGGULAN ===== */
+.keunggulan {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+}
+
+.keunggulan-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 25px;
+}
+
+.keunggulan-card {
+  background: rgba(255,255,255,0.12); border-radius: var(--radius);
+  padding: 30px 25px; text-align: center; color: var(--white);
+  border: 1px solid rgba(255,255,255,0.2); transition: background 0.3s;
+}
+.keunggulan-card:hover { background: rgba(255,255,255,0.2); }
+.keunggulan-card i { font-size: 2.5rem; margin-bottom: 15px; color: var(--secondary); }
+.keunggulan-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+.keunggulan-card p { font-size: 0.88rem; opacity: 0.9; line-height: 1.6; }
+
+/* ===== TESTIMONI ===== */
+.testimoni { padding: 80px 0; background: var(--bg-light); }
+
+.testi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 25px;
+}
+
+.testi-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 28px; box-shadow: var(--shadow);
+}
+.stars { color: var(--secondary); font-size: 1.1rem; margin-bottom: 12px; }
+.testi-card p { font-size: 0.9rem; color: var(--text-light); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.avatar {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--primary); color: var(--white);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 1rem; flex-shrink: 0;
+}
+.testi-author strong { display: block; font-size: 0.9rem; color: var(--dark); }
+.testi-author span { font-size: 0.78rem; color: var(--text-light); }
+
+/* ===== KONTAK ===== */
+.kontak { padding: 80px 0; background: var(--white); }
+
+.kontak-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px; align-items: start;
+}
+
+.kontak-info h3, .kontak-form h3 {
+  font-size: 1.3rem; font-weight: 700; color: var(--dark); margin-bottom: 25px;
+}
+
+.kontak-item {
+  display: flex; gap: 15px; margin-bottom: 22px; align-items: flex-start;
+}
+.kontak-item i {
+  font-size: 1.2rem; color: var(--primary); margin-top: 3px; flex-shrink: 0;
+}
+.kontak-item strong { display: block; font-size: 0.85rem; color: var(--text-light); margin-bottom: 3px; }
+.kontak-item p, .kontak-item a { font-size: 0.95rem; color: var(--dark); }
+.kontak-item a:hover { color: var(--primary); }
+
+.sosmed { display: flex; gap: 12px; margin-top: 25px; }
+.sosmed a {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--bg-light); color: var(--primary);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; transition: all 0.3s;
+}
+.sosmed a:hover { background: var(--primary); color: var(--white); }
+
+.kontak-form {
+  background: var(--bg-light); padding: 35px; border-radius: var(--radius);
+}
+
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 6px; color: var(--dark); }
+.form-group input, .form-group textarea {
+  width: 100%; padding: 12px 15px; border: 2px solid #e8e8e8;
+  border-radius: 8px; font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem; transition: border-color 0.2s; background: var(--white);
+}
+.form-group input:focus, .form-group textarea:focus {
+  outline: none; border-color: var(--primary);
+}
+.form-group textarea { resize: vertical; }
+
+.btn-submit {
+  width: 100%; padding: 14px; background: #25d366;
+  color: var(--white); border: none; border-radius: 30px;
+  font-family: 'Poppins', sans-serif; font-size: 1rem;
+  font-weight: 700; cursor: pointer; transition: all 0.3s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-submit:hover { background: #1ebe5d; transform: translateY(-2px); }
+
+/* ===== FOOTER ===== */
+.footer { background: var(--dark); color: rgba(255,255,255,0.85); padding: 60px 0 0; }
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 40px; padding-bottom: 40px;
+}
+
+.footer-brand { display: flex; flex-direction: column; gap: 10px; }
+.footer-brand i { font-size: 2rem; color: var(--primary); }
+.footer-brand span { font-size: 1.2rem; font-weight: 700; color: var(--white); }
+.footer-brand p { font-size: 0.88rem; opacity: 0.7; line-height: 1.6; }
+
+.footer-links h4, .footer-contact h4 {
+  font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 15px;
+}
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 8px; }
+.footer-links a { font-size: 0.88rem; opacity: 0.7; transition: opacity 0.2s; }
+.footer-links a:hover { opacity: 1; color: var(--secondary); }
+
+.footer-contact p {
+  font-size: 0.88rem; opacity: 0.7; margin-bottom: 8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.footer-contact i { color: var(--primary); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding: 20px 0; text-align: center;
+  font-size: 0.82rem; opacity: 0.5;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column; text-align: center;
+    padding: 100px 20px 60px;
+  }
+  .hero-btns { justify-content: center; }
+  .hero-stats { justify-content: center; }
+  .img-wrapper { width: 300px; height: 300px; }
+
+  .kontak-wrapper { grid-template-columns: 1fr; }
+  .footer-content { grid-template-columns: 1fr 1fr; }
+}
+
+@media (max-width: 600px) {
+  .hamburger { display: flex; }
+
+  .nav-links {
+    display: none; flex-direction: column; position: absolute;
+    top: 65px; left: 0; width: 100%; background: var(--white);
+    padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    gap: 5px;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { display: block; padding: 12px 16px; border-radius: 8px; }
+
+  .hero-content h1 { font-size: 1.8rem; }
+  .img-wrapper { width: 240px; height: 240px; }
+
+  .menu-grid { grid-template-columns: 1fr; }
+  .keunggulan-grid { grid-template-columns: 1fr 1fr; }
+  .testi-grid { grid-template-columns: 1fr; }
+
+  .footer-content { grid-template-columns: 1fr; gap: 25px; }
+}
+
+@media (max-width: 400px) {
+  .keunggulan-grid { grid-template-columns: 1fr; }
+  .hero-stats { gap: 20px; }
+}
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ayam Goreng Enak - Crispy & Lezat</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <i class="fa-solid fa-drumstick-bite"></i>
+        <span>Ayam Goreng Enak</span>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Beranda</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#keunggulan">Keunggulan</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+        <li><a href="#kontak" class="btn-order">Pesan Sekarang</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="badge">🔥 Terlaris di Kota</span>
+      <h1>Ayam Goreng <span>Crispy & Lezat</span></h1>
+      <p>Digoreng dengan bumbu rahasia turun-temurun, renyah di luar, juicy di dalam. Cocok untuk makan siang, makan malam, atau acara keluarga.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">Lihat Menu</a>
+        <a href="#kontak" class="btn-secondary">Hubungi Kami</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>5000+</strong><span>Pelanggan Puas</span></div>
+        <div class="stat"><strong>10+</strong><span>Tahun Pengalaman</span></div>
+        <div class="stat"><strong>4.9★</strong><span>Rating Pelanggan</span></div>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="img-wrapper">
+        <img src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?w=600&q=80" alt="Ayam Goreng Crispy" />
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-title">
+        <h2>Menu Pilihan Kami</h2>
+        <p>Semua menu dimasak segar setiap hari dengan bahan berkualitas</p>
+      </div>
+      <div class="menu-grid">
+
+        <div class="menu-card">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1562967914-608f82629710?w=400&q=80" alt="Ayam Goreng Original" />
+            <span class="tag">Terlaris</span>
+          </div>
+          <div class="menu-info">
+            <h3>Ayam Goreng Original</h3>
+            <p>Bumbu rempah asli, kulit renyah, daging empuk dan gurih.</p>
+            <div class="menu-footer">
+              <span class="price">Rp 18.000</span>
+              <a href="#kontak" class="btn-pesan">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1587593810167-a84920ea0781?w=400&q=80" alt="Ayam Goreng Crispy" />
+            <span class="tag hot">Pedas</span>
+          </div>
+          <div class="menu-info">
+            <h3>Ayam Goreng Crispy Pedas</h3>
+            <p>Balutan tepung crispy dengan saus sambal spesial yang menggugah selera.</p>
+            <div class="menu-footer">
+              <span class="price">Rp 22.000</span>
+              <a href="#kontak" class="btn-pesan">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1598103442097-8b74394b95c3?w=400&q=80" alt="Paket Keluarga" />
+            <span class="tag promo">Promo</span>
+          </div>
+          <div class="menu-info">
+            <h3>Paket Keluarga (4 pcs)</h3>
+            <p>4 potong ayam goreng pilihan + nasi + lalapan + sambal. Hemat dan kenyang!</p>
+            <div class="menu-footer">
+              <span class="price">Rp 75.000</span>
+              <a href="#kontak" class="btn-pesan">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1606728035253-49e8a23146de?w=400&q=80" alt="Ayam Goreng Madu" />
+          </div>
+          <div class="menu-info">
+            <h3>Ayam Goreng Madu</h3>
+            <p>Perpaduan manis madu dan gurih bumbu rempah yang unik dan lezat.</p>
+            <div class="menu-footer">
+              <span class="price">Rp 24.000</span>
+              <a href="#kontak" class="btn-pesan">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?w=400&q=80" alt="Ayam Goreng Bakar" />
+          </div>
+          <div class="menu-info">
+            <h3>Ayam Bakar Bumbu Kecap</h3>
+            <p>Dibakar sempurna dengan bumbu kecap manis dan rempah pilihan.</p>
+            <div class="menu-footer">
+              <span class="price">Rp 25.000</span>
+              <a href="#kontak" class="btn-pesan">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card">
+          <div class="menu-img">
+            <img src="https://images.unsplash.com/photo-1585325701956-60dd9c8553bc?w=400&q=80" alt="Paket Nasi Ayam" />
+            <span class="tag">Baru</span>
+          </div>
+          <div class="menu-info">
+            <h3>Nasi Ayam Komplit</h3>
+            <p>Nasi putih + ayam goreng + sayur + tempe + sambal terasi. Lengkap!</p>
+            <div class="menu-footer">
+              <span class="price">Rp 28.000</span>
+              <a href="#kontak" class="btn-pesan">Pesan</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- KEUNGGULAN -->
+  <section class="keunggulan" id="keunggulan">
+    <div class="container">
+      <div class="section-title light">
+        <h2>Kenapa Pilih Kami?</h2>
+        <p>Kami berkomitmen memberikan yang terbaik untuk setiap pelanggan</p>
+      </div>
+      <div class="keunggulan-grid">
+        <div class="keunggulan-card">
+          <i class="fa-solid fa-leaf"></i>
+          <h3>Bahan Segar</h3>
+          <p>Ayam segar pilihan dari peternak lokal, tanpa bahan pengawet.</p>
+        </div>
+        <div class="keunggulan-card">
+          <i class="fa-solid fa-fire-flame-curved"></i>
+          <h3>Bumbu Rahasia</h3>
+          <p>Resep turun-temurun dengan 15+ rempah pilihan yang khas dan autentik.</p>
+        </div>
+        <div class="keunggulan-card">
+          <i class="fa-solid fa-clock"></i>
+          <h3>Cepat & Tepat</h3>
+          <p>Pesanan siap dalam 15 menit, layanan delivery tersedia setiap hari.</p>
+        </div>
+        <div class="keunggulan-card">
+          <i class="fa-solid fa-shield-halved"></i>
+          <h3>Higienis & Halal</h3>
+          <p>Proses memasak bersih, higienis, dan sudah bersertifikat halal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONI -->
+  <section class="testimoni" id="testimoni">
+    <div class="container">
+      <div class="section-title">
+        <h2>Kata Pelanggan Kami</h2>
+        <p>Ribuan pelanggan sudah merasakan kelezatannya</p>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Ayam gorengnya beneran enak banget! Kulitnya crispy, dalamnya juicy. Udah jadi langganan tetap keluarga kami."</p>
+          <div class="testi-author">
+            <div class="avatar">S</div>
+            <div><strong>Siti Rahayu</strong><span>Pelanggan Setia</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Paket keluarganya worth it banget! Porsinya besar, harganya terjangkau. Cocok buat makan bareng keluarga."</p>
+          <div class="testi-author">
+            <div class="avatar">B</div>
+            <div><strong>Budi Santoso</strong><span>Pelanggan Baru</span></div>
+          </div>
+        </div>
+        <div class="testi-card">
+          <div class="stars">★★★★★</div>
+          <p>"Delivery cepat, ayam masih panas waktu sampai. Bumbunya meresap banget, enak parah! Recommended!"</p>
+          <div class="testi-author">
+            <div class="avatar">D</div>
+            <div><strong>Dewi Lestari</strong><span>Pelanggan Setia</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAK -->
+  <section class="kontak" id="kontak">
+    <div class="container">
+      <div class="section-title">
+        <h2>Hubungi & Temukan Kami</h2>
+        <p>Siap melayani pesanan Anda setiap hari</p>
+      </div>
+      <div class="kontak-wrapper">
+        <div class="kontak-info">
+          <h3>Informasi Kontak</h3>
+          <div class="kontak-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong>Alamat</strong>
+              <p>Jl. Raya Kuliner No. 88, Kel. Lezat, Kec. Enak, Kota Yummy 12345</p>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <strong>Telepon / WhatsApp</strong>
+              <p><a href="tel:+6281234567890">+62 812-3456-7890</a></p>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <strong>Email</strong>
+              <p><a href="mailto:info@ayamgorengenak.com">info@ayamgorengenak.com</a></p>
+            </div>
+          </div>
+          <div class="kontak-item">
+            <i class="fa-solid fa-clock"></i>
+            <div>
+              <strong>Jam Operasional</strong>
+              <p>Senin – Minggu: 09.00 – 21.00 WIB</p>
+            </div>
+          </div>
+          <div class="sosmed">
+            <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            <a href="https://wa.me/6281234567890" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+          </div>
+        </div>
+
+        <form class="kontak-form" id="contactForm">
+          <h3>Kirim Pesan / Pesan Sekarang</h3>
+          <div class="form-group">
+            <label for="nama">Nama Lengkap</label>
+            <input type="text" id="nama" placeholder="Masukkan nama Anda" required />
+          </div>
+          <div class="form-group">
+            <label for="telp">Nomor Telepon</label>
+            <input type="tel" id="telp" placeholder="08xx-xxxx-xxxx" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="email@contoh.com" />
+          </div>
+          <div class="form-group">
+            <label for="pesan">Pesanan / Pesan</label>
+            <textarea id="pesan" rows="4" placeholder="Tulis pesanan atau pertanyaan Anda..." required></textarea>
+          </div>
+          <button type="submit" class="btn-submit">
+            <i class="fa-brands fa-whatsapp"></i> Kirim via WhatsApp
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <i class="fa-solid fa-drumstick-bite"></i>
+          <span>Ayam Goreng Enak</span>
+          <p>Crispy, lezat, dan selalu segar. Kepuasan Anda adalah prioritas kami.</p>
+        </div>
+        <div class="footer-links">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#keunggulan">Keunggulan</a></li>
+            <li><a href="#testimoni">Testimoni</a></li>
+            <li><a href="#kontak">Kontak</a></li>
+          </ul>
+        </div>
+        <div class="footer-contact">
+          <h4>Kontak Cepat</h4>
+          <p><i class="fa-solid fa-phone"></i> +62 812-3456-7890</p>
+          <p><i class="fa-solid fa-envelope"></i> info@ayamgorengenak.com</p>
+          <p><i class="fa-solid fa-location-dot"></i> Jl. Raya Kuliner No. 88</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ayam Goreng Enak. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+// Navbar scroll effect
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Hamburger menu toggle
+const hamburger = document.getElementById('hamburger');
+const navLinks = document.getElementById('navLinks');
+
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('active');
+  navLinks.classList.toggle('open');
+});
+
+// Close menu when a link is clicked
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    hamburger.classList.remove('active');
+    navLinks.classList.remove('open');
+  });
+});
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY + 80;
+  sections.forEach(section => {
+    const top = section.offsetTop;
+    const height = section.offsetHeight;
+    const id = section.getAttribute('id');
+    const link = document.querySelector(`.nav-links a[href="#${id}"]`);
+    if (link) {
+      link.style.color = scrollY >= top && scrollY < top + height ? 'var(--primary)' : '';
+    }
+  });
+});
+
+// WhatsApp form submit
+document.getElementById('contactForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  const nama = document.getElementById('nama').value.trim();
+  const telp = document.getElementById('telp').value.trim();
+  const pesan = document.getElementById('pesan').value.trim();
+
+  if (!nama || !telp || !pesan) {
+    alert('Mohon lengkapi nama, nomor telepon, dan pesan Anda.');
+    return;
+  }
+
+  const text = `Halo Ayam Goreng Enak! 🍗\n\nNama: ${nama}\nTelepon: ${telp}\nPesan: ${pesan}`;
+  const waUrl = `https://wa.me/6281234567890?text=${encodeURIComponent(text)}`;
+  window.open(waUrl, '_blank');
+});
+
+// Fade-in animation on scroll
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.menu-card, .keunggulan-card, .testi-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+  observer.observe(el);
+});
